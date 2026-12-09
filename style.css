@@ -1,0 +1,88 @@
+/* ---------- FONTS & COLORS (body) ---------- */
+body {
+  font-family: Arial, Helvetica, sans-serif;  /* font */
+  background-color: #ffffff;                  /* color */
+  margin: 20px;                               /* margin */
+}
+
+/* ---------- OUTER BOX: border, padding, width ---------- */
+.page {
+  width: 90%;
+  margin: 0 auto;
+  padding: 10px;                              /* padding */
+  border: 1px solid #000000;                  /* border */
+  background-color: #f4f6fb;
+}
+
+/* ---------- HEADER: text color, font, padding ---------- */
+header {
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+/* ---------- PRODUCT CARD: width, margin, padding, border ---------- */
+.product-card {
+  width: 270px;                               /* width */
+  margin: 0 auto;                             /* centers the card */
+  padding: 8px;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+}
+
+/* ---------- IMAGE: width & height ---------- */
+.product-card img {
+  width: 100%;
+  height: 130px;                              /* height */
+  display: block;
+}
+
+/* ---------- TEXT STYLES ---------- */
+.product-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #111111;
+  margin: 10px 0 4px 0;
+}
+
+.product-desc {
+  font-size: 9px;
+  color: #666666;
+  margin: 0 0 6px 0;
+}
+
+.price {
+  font-size: 10px;
+  font-weight: bold;
+  color: #0a7a3d;                             /* green price */
+  margin-bottom: 8px;
+}
+
+.old-price {
+  font-size: 9px;
+  color: #999999;
+  font-weight: normal;
+  text-decoration: line-through;              /* struck-out old price */
+  margin-left: 4px;
+}
+
+/* ---------- BUTTON: width, height, color, padding ---------- */
+.btn {
+  width: 100%;
+  height: 28px;
+  background-color: #0057d8;
+  color: #ffffff;
+  font-size: 10px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #003fa3;
+}
