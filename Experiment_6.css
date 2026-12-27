@@ -1,0 +1,53 @@
+body {
+ font-family: Arial;
+}
+.container {
+ width: 90%;
+ border: 1px solid black;
+ padding: 8px;
+ margin: 20px auto;
+}
+h2 {
+ background-color: black;
+ color: white;
+ text-align: center;
+ padding: 8px;
+ margin: 0;
+ font-size: 18px;
+}
+.product {
+ width: 180px;
+ margin: 10px auto;
+}
+img {
+ width: 180px;
+ height: 100px;
+ background-color: #eee;
+ object-fit: contain;
+}
+h3 {
+ font-size: 11px;
+ margin: 5px 0;
+}
+p {
+ font-size: 8px;
+ color: gray;
+ margin: 4px 0;
+}
+b {
+ color: green;
+ font-size: 10px;
+}
+del {
+ color: gray;
+ font-size: 9px;
+}
+button {
+ width: 100%;
+ background-color: #0066b3;
+ color: white;
+ border: none;
+ padding: 7px;
+ font-size: 9px;
+ margin-top: 5px;
+} 
