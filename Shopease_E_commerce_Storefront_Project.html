@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase - Online Store</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #1f2937;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1f2937;
+      color: #ffffff;
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #60a5fa;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #60a5fa;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .menu-toggle,
+    .hamburger {
+      display: none;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid #6b7280;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-reset {
+      display: inline-block;
+      background-color: #e5e7eb;
+      color: #1f2937;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background-color: #d1d5db;
+    }
+
+
+    .hero {
+      background-color: #111827;
+      color: #ffffff;
+      text-align: center;
+      padding: 5.5rem 5%;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #d1d5db;
+      max-width: 600px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .hero-btn {
+      padding: 0.85rem 2rem;
+      font-size: 1.05rem;
+    }
+
+
+    .section-container {
+      padding: 4rem 5%;
+    }
+
+    .alt-bg {
+      background-color: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+    }
+
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+      transform: translateY(-3px);
+    }
+
+    .img-placeholder {
+      background: linear-gradient(135deg, #e5e7eb, #f3f4f6);
+      color: #4b5563;
+      height: 170px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      gap: 0.5rem;
+    }
+
+    .img-placeholder .icon {
+      font-size: 2.25rem;
+    }
+
+    .product-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.4rem;
+    }
+
+    .desc {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #15803d;
+      margin-bottom: 1rem;
+    }
+
+    .old-price {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #9ca3af;
+      text-decoration: line-through;
+      margin-left: 0.4rem;
+    }
+
+    .add-btn {
+      width: 100%;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+
+    .featured-box {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+      background-color: #f8f9fa;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .featured-img {
+      flex: 1;
+      background: linear-gradient(135deg, #1f2937, #111827);
+      color: #ffffff;
+      min-height: 260px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .featured-img .badge {
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .featured-img .banner-icon {
+      font-size: 3.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-details {
+      flex: 1.2;
+    }
+
+    .featured-details h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-details p {
+      color: #4b5563;
+      margin-bottom: 1rem;
+    }
+
+    .featured-details ul {
+      margin: 1rem 0 1.25rem 1.25rem;
+      color: #374151;
+    }
+
+    .featured-details li {
+      margin-bottom: 0.4rem;
+    }
+
+    .large-price {
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+
+    .table-wrapper {
+      max-width: 850px;
+      margin: 0 auto;
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      min-width: 500px;
+    }
+
+    .info-table caption {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #374151;
+      padding: 1rem;
+      background-color: #f3f4f6;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: center;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 0.9rem 1rem;
+      text-align: center;
+      border: 1px solid #e5e7eb;
+    }
+
+    .info-table th {
+      background-color: #1f2937;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .info-table td {
+      color: #374151;
+      font-size: 0.95rem;
+    }
+
+    .info-table tbody tr:nth-child(even) td:not([rowspan]) {
+      background-color: #f9fafb;
+    }
+
+    .delivery-cell {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    .form-card {
+      max-width: 540px;
+      margin: 0 auto;
+      background-color: #f8f9fa;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1f2937;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background-color: #ffffff;
+      color: #111827;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .form-buttons button {
+      flex: 1;
+      padding: 0.75rem;
+    }
+
+
+    .footer {
+      background-color: #1f2937;
+      color: #d1d5db;
+      text-align: center;
+      padding: 1.75rem 5%;
+      font-size: 0.9rem;
+      border-top: 1px solid #374151;
+    }
+
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 2.35rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hamburger {
+        display: block;
+        font-size: 1.65rem;
+        cursor: pointer;
+        user-select: none;
+        padding: 0.25rem 0.5rem;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #374151;
+        padding: 1rem 0;
+        gap: 0.9rem;
+        text-align: center;
+        border-top: 1px solid #4b5563;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      .menu-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+
+      .nav-actions {
+        display: none;
+      }
+
+      .hero {
+        padding: 4rem 5%;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-box {
+        flex-direction: column;
+        padding: 1.25rem;
+        gap: 1.5rem;
+      }
+
+      .featured-img {
+        width: 100%;
+        min-height: 200px;
+      }
+
+      .form-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <header class="navbar">
+    <a href="#home" class="logo">Shop<span>Ease</span></a>
+
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="hamburger" aria-label="Toggle Menu">&#9776;</label>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#featured">Featured</a>
+      <a href="#deals">Deals</a>
+      <a href="#account">Account</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#products" class="btn-outline">Cart (0)</a>
+      <a href="#account" class="btn-primary">Login</a>
+    </div>
+  </header>
+
+
+  <section id="home" class="hero">
+    <h1>Welcome to ShopEase!</h1>
+    <p>Your one-stop destination for everyday essentials, modern apparel, and reliable electronics at unbeatable prices.</p>
+    <a href="#products" class="btn-primary hero-btn">Shop Now</a>
+  </section>
+
+
+  <section id="products" class="section-container">
+    <h2 class="section-title">Trending Products</h2>
+    <p class="section-subtitle">Explore our best-selling picks curated just for you.</p>
+
+    <div class="product-grid">
+ 
+      <article class="product-card">
+        <div class="img-placeholder">
+          <span class="icon">&#128085;</span>
+          <span>Classic Cotton T-Shirt</span>
+        </div>
+        <h3>Classic Cotton T-Shirt</h3>
+        <p class="desc">Soft, breathable 100% cotton tee with a comfortable regular fit for daily wear.</p>
+        <p class="price">₹799 <span class="old-price">₹1,199</span></p>
+        <button type="button" class="add-btn">Add to Cart</button>
+      </article>
+
+
+      <article class="product-card">
+        <div class="img-placeholder">
+          <span class="icon">&#127890;</span>
+          <span>Everyday Canvas Backpack</span>
+        </div>
+        <h3>Everyday Canvas Backpack</h3>
+        <p class="desc">Durable, spacious, and water-resistant design ideal for college or work commutes.</p>
+        <p class="price">₹1,299 <span class="old-price">₹1,999</span></p>
+        <button type="button" class="add-btn">Add to Cart</button>
+      </article>
+
+      <article class="product-card">
+        <div class="img-placeholder">
+          <span class="icon">&#127911;</span>
+          <span>Wireless Headphones</span>
+        </div>
+        <h3>Wireless Headphones</h3>
+        <p class="desc">Lightweight over-ear comfort with rich stereo sound and long-lasting battery life.</p>
+        <p class="price">₹1,499 <span class="old-price">₹2,499</span></p>
+        <button type="button" class="add-btn">Add to Cart</button>
+      </article>
+
+
+      <article class="product-card">
+        <div class="img-placeholder">
+          <span class="icon">&#8986;</span>
+          <span>Minimalist Wristwatch</span>
+        </div>
+        <h3>Minimalist Wristwatch</h3>
+        <p class="desc">Trendy matte dial paired with a sleek, durable stainless steel mesh strap.</p>
+        <p class="price">₹999 <span class="old-price">₹1,599</span></p>
+        <button type="button" class="add-btn">Add to Cart</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="featured" class="section-container alt-bg">
+    <h2 class="section-title">Featured Deal of the Day</h2>
+    <p class="section-subtitle">Limited-time seasonal offer while stocks last.</p>
+
+    <div class="featured-box">
+      <div class="featured-img">
+        <span class="badge">Hot Deal</span>
+        <span class="banner-icon">&#129509;</span>
+        <strong>Winter Edition Collection</strong>
+      </div>
+      <div class="featured-details">
+        <h3>Premium Hoodie - Winter Edition</h3>
+        <p>Stay warm, cozy, and effortlessly stylish with our heavyweight brushed fleece hoodie, tailored for crisp winter days.</p>
+        <ul>
+          <li><strong>Fabric:</strong> 80% Combed Cotton, 20% Polyester Fleece</li>
+          <li><strong>Fit:</strong> Relaxed unisex fit with ribbed cuffs</li>
+          <li><strong>Features:</strong> Kangaroo front pocket &amp; drawstring hood</li>
+          <li><strong>Shipping:</strong> Free standard delivery on orders over ₹999</li>
+        </ul>
+        <p class="price large-price">₹1,199 <span class="old-price">₹2,199</span></p>
+        <a href="#account" class="btn-primary">Order Now</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="deals" class="section-container">
+    <h2 class="section-title">Size &amp; Shipping Guide</h2>
+    <p class="section-subtitle">Check measurements before placing your order.</p>
+
+    <div class="table-wrapper">
+      <table class="info-table">
+        <caption>Standard Apparel Sizes &amp; Delivery Estimates</caption>
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Chest (inches)</th>
+            <th>Length (inches)</th>
+            <th>Standard Delivery</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Small (S)</strong></td>
+            <td>38</td>
+            <td>26</td>
+            <td rowspan="4" class="delivery-cell">3&ndash;5 Business Days</td>
+          </tr>
+          <tr>
+            <td><strong>Medium (M)</strong></td>
+            <td>40</td>
+            <td>27</td>
+          </tr>
+          <tr>
+            <td><strong>Large (L)</strong></td>
+            <td>42</td>
+            <td>28</td>
+          </tr>
+          <tr>
+            <td><strong>Extra Large (XL)</strong></td>
+            <td>44</td>
+            <td>29</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="account" class="section-container alt-bg">
+    <h2 class="section-title">Create an Account</h2>
+    <p class="section-subtitle">Register below to save your cart and track your orders.</p>
+
+    <form class="form-card" action="#" method="post">
+      <div class="form-group">
+        <label for="fullname">Full Name *</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" placeholder="example@domain.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Preferred Category</label>
+        <select id="category" name="category">
+          <option value="apparel">Apparel &amp; Fashion</option>
+          <option value="electronics">Electronics</option>
+          <option value="accessories">Accessories &amp; Bags</option>
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Shipping Address</label>
+        <textarea id="address" name="address" rows="3" placeholder="Enter your full delivery address"></textarea>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="btn-primary">Register</button>
+        <button type="reset" class="btn-reset">Clear</button>
+      </div>
+    </form>
+  </section>
+
+
+  <footer class="footer">
+    <p>&copy; 2026 ShopEase | Built with HTML &amp; CSS</p>
+  </footer>
+
+</body>
+</html>
